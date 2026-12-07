@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VISIT TOKIO — Travel & Inspire</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- AOS (Animate On Scroll) CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts: Montserrat & Noto Sans SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        /* Zero outer margins/padding on html and body */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #242938;
+            color: #ffffff;
+        }
+
+        /* Outlined / Hollow Text Effect for "TRAVEL AND INSPIRE YOUR LIFE" */
+        .text-outline {
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.9);
+            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        @media (max-width: 640px) {
+            .text-outline {
+                -webkit-text-stroke: 1px rgba(255, 255, 255, 0.95);
+            }
+        }
+
+        /* Chinese characters font */
+        .font-chinese {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+
+        /* Frosted glass badge styling */
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1b1f2b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e11d24;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#E11D24] selection:text-white">
+
+    <!-- ================= HEADER & HERO SECTION ================= -->
+    <section id="home" class="relative w-full min-h-screen flex flex-col justify-between bg-cover bg-center bg-no-repeat"
+             style="background-image: linear-gradient(180deg, rgba(16, 20, 32, 0.45) 0%, rgba(16, 20, 32, 0.15) 45%, rgba(36, 41, 56, 0.96) 100%), url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=2070&auto=format&fit=crop');">
+
+        <!-- Navigation Header -->
+        <header class="w-full z-30 pt-6 pb-4 px-5 sm:px-10 lg:px-16">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <!-- Left Logo: Red Circle + TRAVEL -->
+                <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
+                    <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#E11D24] inline-block shadow-md group-hover:scale-110 transition-transform"></span>
+                    <span class="text-white font-bold tracking-[0.18em] text-xs sm:text-sm uppercase">TRAVEL</span>
+                </a>
+
+                <!-- Center Navigation Links (Desktop) -->
+                <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-7 lg:gap-9 text-[11px] font-semibold tracking-[0.16em] uppercase">
+                    <a href="#home" class="relative py-2 text-white after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-[#E11D24]">
+                        ГЛАВНАЯ
+                    </a>
+                    <a href="#tours" class="py-2 text-white/80 hover:text-white transition-colors">О НАС</a>
+                    <a href="#tours" class="py-2 text-white/80 hover:text-white transition-colors">ТУРЫ</a>
+                    <a href="#matsuri" class="py-2 text-white/80 hover:text-white transition-colors">ГАЛЕРЕЯ</a>
+                    <a href="#inspire" class="py-2 text-white/80 hover:text-white transition-colors">ОТЗЫВЫ</a>
+                    <a href="#footer" class="py-2 text-white/80 hover:text-white transition-colors">КОНТАКТЫ</a>
+                </nav>
+
+                <!-- Right Search & Mobile Hamburger -->
+                <div class="flex items-center gap-4">
+                    <button id="search-toggle" aria-label="Search" class="text-white/90 hover:text-white text-sm p-2 transition-transform hover:scale-110">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Open Menu" class="md:hidden text-white text-lg p-1.5 focus:outline-none">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Subtle Search Bar Dropdown -->
+            <div id="search-bar" class="hidden max-w-7xl mx-auto mt-3">
+                <div class="glass-pill rounded-full px-4 py-2 flex items-center justify-between max-w-md ml-auto">
+                    <input type="text" placeholder="Поиск туров по Японии..." class="bg-transparent text-xs text-white placeholder-white/70 w-full focus:outline-none">
+                    <button id="search-close" class="text-white/70 hover:text-white text-xs ml-2">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Drawer Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 rounded-2xl bg-[#1b1f2b]/95 backdrop-blur-lg border border-white/15 p-5 space-y-3 text-xs font-semibold tracking-widest uppercase">
+                <a href="#home" class="block py-2 text-[#E11D24]">ГЛАВНАЯ</a>
+                <a href="#tours" class="block py-2 text-white/85 hover:text-white">О НАС</a>
+                <a href="#tours" class="block py-2 text-white/85 hover:text-white">ТУРЫ</a>
+                <a href="#matsuri" class="block py-2 text-white/85 hover:text-white">ГАЛЕРЕЯ</a>
+                <a href="#inspire" class="block py-2 text-white/85 hover:text-white">ОТЗЫВЫ</a>
+                <a href="#footer" class="block py-2 text-white/85 hover:text-white">КОНТАКТЫ</a>
+            </div>
+        </header>
+
+        <!-- Center Hero Headline & Right Vertical Slider Indicator -->
+        <div class="max-w-7xl mx-auto w-full px-5 sm:px-10 lg:px-16 my-auto py-12 flex items-center justify-between relative">
+            <!-- Left/Center Main Title -->
+            <div class="max-w-2xl" data-aos="fade-right" data-aos-duration="1000">
+                <p class="text-[10px] sm:text-xs font-semibold tracking-[0.25em] uppercase text-white/90 mb-2 sm:mb-3 drop-shadow">
+                    A CITY WITH AN INCREDIBLE<br>HISTORY
+                </p>
+                <h1 class="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tight leading-[0.94] text-white uppercase drop-shadow-lg">
+                    VISIT<br>TOKIO
+                </h1>
+            </div>
+
+            <!-- Right Vertical Slider Indicator (03, 04, 05) -->
+            <aside aria-label="Slide indicator" class="flex flex-col items-center select-none pr-1 sm:pr-2" data-aos="fade-left" data-aos-duration="1000">
+                <span class="text-[10px] text-white/40 font-medium mb-1">01</span>
+                <span class="text-[10px] text-white/50 font-medium mb-2">02</span>
+                <div class="w-[1px] h-8 bg-white/30 mb-2"></div>
+                <div class="flex items-center gap-2 my-1">
+                    <span class="text-2xl sm:text-3xl font-bold text-white tracking-wider">03</span>
+                    <span class="w-4 sm:w-6 h-[1.5px] bg-white inline-block"></span>
+                </div>
+                <div class="w-[1px] h-6 bg-white/30 mt-2 mb-2"></div>
+                <span class="text-xs text-white/75 font-medium my-0.5">04</span>
+                <span class="text-xs text-white/60 font-medium mt-0.5">05</span>
+            </aside>
+        </div>
+
+        <!-- Bottom Hero Bar: Left Frosted Icon Badges + Right ПОДРОБНЕЕ CTA -->
+        <div class="max-w-7xl mx-auto w-full px-5 sm:px-10 lg:px-16 pb-8 sm:pb-10" data-aos="fade-up" data-aos-duration="900">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/25 relative">
+                <!-- Red active progress segment on bottom line -->
+                <span class="absolute right-0 -bottom-[1.5px] w-16 sm:w-24 h-[2.5px] bg-[#E11D24]"></span>
+
+                <!-- Left Frosted Glass Badges -->
+                <div class="flex items-center gap-2.5 glass-pill px-3.5 py-2 rounded-full">
+                    <div class="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center text-white text-xs" title="Храмы и культура">
+                        <i class="fa-solid fa-torii-gate"></i>
+                    </div>
+                    <div class="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center text-white text-xs" title="Природа и сакура">
+                        <i class="fa-solid fa-fan"></i>
+                    </div>
+                </div>
+
+                <!-- Right "ПОДРОБНЕЕ" + Circular Arrow Button -->
+                <a href="#tours" class="group flex items-center gap-3.5 text-white text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase">
+                    <span class="group-hover:text-white/80 transition-colors">ПОДРОБНЕЕ</span>
+                    <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/60 flex items-center justify-center group-hover:bg-[#E11D24] group-hover:border-[#E11D24] transition-all duration-300">
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="w-full bg-[#242938]">
+
+        <!-- ================= POPULAR TOURS SECTION ================= -->
+        <section id="tours" class="w-full py-16 sm:py-24 px-5 sm:px-10 lg:px-16">
+            <div class="max-w-6xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center mb-12 sm:mb-16" data-aos="fade-up">
+                    <p class="text-[10px] sm:text-xs tracking-[0.22em] uppercase text-white/65 font-medium mb-2">
+                        ПОЛУЧИТЕ НЕЗАБЫВАЕМЫЕ ЭМОЦИИ
+                    </p>
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-bold tracking-[0.14em] uppercase text-white">
+                        ПОПУЛЯРНЫЕ ТУРЫ
+                    </h2>
+                </div>
+
+                <!-- 3-Card Carousel Showcase with Circular Controls -->
+                <div class="relative flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-5" data-aos="fade-up" data-aos-delay="100">
+
+                    <!-- Left Card: ТУР №1 (Woman in traditional kimono with umbrella) -->
+                    <article id="tour-card-1" class="tour-card w-full sm:w-80 lg:w-64 h-80 sm:h-96 rounded-md overflow-hidden relative group shadow-xl transition-all duration-500 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?q=80&w=800&auto=format&fit=crop"
+                             alt="Девушка в традиционном кимоно с зонтиком в Киото"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+                        <div class="absolute bottom-5 inset-x-4 text-center">
+                            <h3 class="text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-white">ТУР №1</h3>
+                            <div class="w-10 h-[1.5px] bg-white/60 mx-auto mt-2"></div>
+                        </div>
+                    </article>
+
+                    <!-- Left Circular Arrow Button -->
+                    <button id="prev-tour" aria-label="Предыдущий тур"
+                            class="hidden lg:flex w-9 h-9 rounded-full border border-white/40 hover:border-white hover:bg-white/10 items-center justify-center text-white/80 hover:text-white transition-all flex-shrink-0 z-10">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </button>
+
+                    <!-- Center Elevated / Featured Card: ТУР №2 (Japanese Castle surrounded by trees) -->
+                    <article id="tour-card-2" class="tour-card w-full sm:w-96 lg:w-80 h-96 sm:h-[27rem] rounded-md overflow-hidden relative group shadow-[0_20px_50px_rgba(0,0,0,0.6)] ring-1 ring-white/20 transition-all duration-500 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1578637387939-43c525550085?q=80&w=900&auto=format&fit=crop"
+                             alt="Японский замок в окружении зеленых деревьев"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
+                        <div class="absolute bottom-7 inset-x-5 text-center">
+                            <h3 class="text-sm sm:text-base font-bold tracking-[0.18em] uppercase text-white mb-1.5">ТУР №2</h3>
+                            <p class="text-[10px] tracking-[0.12em] uppercase text-white/75">
+                                ИМПЕРАТОРСКИЕ ЗАМКИ И САДЫ ЯПОНИИ
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Right Circular Arrow Button -->
+                    <button id="next-tour" aria-label="Следующий тур"
+                            class="hidden lg:flex w-9 h-9 rounded-full border border-white/40 hover:border-white hover:bg-white/10 items-center justify-center text-white/80 hover:text-white transition-all flex-shrink-0 z-10">
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+
+                    <!-- Right Card: ТУР №3 (Sakura blossoms and sports car at night) -->
+                    <article id="tour-card-3" class="tour-card w-full sm:w-80 lg:w-64 h-80 sm:h-96 rounded-md overflow-hidden relative group shadow-xl transition-all duration-500 cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1522383225653-ed111181a951?q=80&w=800&auto=format&fit=crop"
+                             alt="Ночная сакура и атмосфера Токио"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+                        <div class="absolute bottom-5 inset-x-4 text-center">
+                            <h3 class="text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-white">ТУР №3</h3>
+                            <div class="w-10 h-[1.5px] bg-white/60 mx-auto mt-2"></div>
+                        </div>
+                    </article>
+
+                    <!-- Mobile Carousel Controls -->
+                    <div class="flex lg:hidden items-center gap-4 mt-2">
+                        <button id="prev-tour-mobile" aria-label="Предыдущий тур"
+                                class="w-10 h-10 rounded-full border border-white/40 flex items-center justify-center text-white hover:bg-white/10">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <button id="next-tour-mobile" aria-label="Следующий тур"
+                                class="w-10 h-10 rounded-full border border-white/40 flex items-center justify-center text-white hover:bg-white/10">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Subtle Horizontal Divider Line -->
+                <div class="w-full h-[1px] bg-white/30 mt-16 sm:mt-20"></div>
+            </div>
+        </section>
+
+        <!-- ================= MATSURI GION FESTIVAL CARD SECTION ================= -->
+        <section id="matsuri" class="w-full pb-16 sm:pb-24 px-5 sm:px-10 lg:px-16">
+            <div class="max-w-5xl mx-auto">
+                <!-- Rounded Light-Gray / Off-White Card (#D9D9DE) -->
+                <div class="bg-[#D9D9DE] text-[#1c1e26] rounded-xl p-6 sm:p-10 md:p-12 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch" data-aos="zoom-in-up" data-aos-duration="900">
+
+                    <!-- Left Column -->
+                    <div class="lg:col-span-6 flex flex-col justify-between">
+                        <div>
+                            <!-- Red Circle + MATSURI GION Title -->
+                            <div class="flex items-start gap-3.5 mb-8">
+                                <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#E11D24] flex-shrink-0 mt-0.5 shadow-sm"></span>
+                                <div>
+                                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-[0.06em] uppercase text-[#191b22] leading-none">
+                                        MATSURI
+                                    </h2>
+                                    <div class="flex flex-wrap items-center gap-2 mt-1">
+                                        <span class="text-sm sm:text-base font-bold tracking-[0.12em] uppercase text-[#2d303c]">GION</span>
+                                        <span class="text-[9px] sm:text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500">
+                                            IT'S COMING SOON!
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Festival Description Paragraph -->
+                            <p class="text-xs sm:text-sm text-[#2d303c] leading-relaxed font-medium max-w-md mb-10">
+                                The festival in Kyoto originated in 869 as a ritual to appease the gods and stop an epidemic that had spread throughout the city.
+                            </p>
+                        </div>
+
+                        <!-- Bottom Chinese Characters + Buy Ticket Action -->
+                        <div class="pt-4">
+                            <p class="font-chinese text-lg sm:text-xl font-bold text-[#E11D24] tracking-wider mb-3 text-right sm:text-left lg:pl-24">
+                                会很有趣的。
+                            </p>
+                            <button id="buy-ticket-btn" class="group inline-flex items-center gap-3 text-xs sm:text-sm font-bold text-[#191b22] hover:text-[#E11D24] transition-colors focus:outline-none">
+                                <span>купить билет</span>
+                                <span class="w-10 sm:w-12 h-[1.5px] bg-[#191b22] group-hover:bg-[#E11D24] group-hover:w-14 transition-all"></span>
+                                <span class="w-4 h-4 rounded-full bg-[#E11D24] inline-block group-hover:scale-125 transition-transform"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Two Stacked Rounded Photos of Gion Matsuri Floats -->
+                    <div class="lg:col-span-6 flex flex-col gap-4 justify-between">
+                        <div class="w-full h-44 sm:h-48 rounded-lg overflow-hidden shadow-md">
+                            <img src="https://images.unsplash.com/photo-1533050487297-09b450131914?q=80&w=900&auto=format&fit=crop"
+                                 alt="Ночной парад фонарей Гион Мацури в Киото"
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="w-full h-44 sm:h-48 rounded-lg overflow-hidden shadow-md">
+                            <img src="https://images.unsplash.com/photo-1492571350019-22de08371fd3?q=80&w=900&auto=format&fit=crop"
+                                 alt="Традиционная платформа фестиваля Гион Мацури"
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subtle Horizontal Divider Line at Bottom of Dark Section -->
+                <div class="w-full h-[1px] bg-white/30 mt-16 sm:mt-20"></div>
+            </div>
+        </section>
+
+        <!-- ================= TRAVEL & INSPIRE SECTION ================= -->
+        <section id="inspire" class="relative w-full py-20 sm:py-28 px-5 sm:px-10 lg:px-16 bg-cover bg-center bg-no-repeat"
+                 style="background-image: linear-gradient(180deg, rgba(36, 41, 56, 0.85) 0%, rgba(22, 26, 36, 0.55) 50%, rgba(36, 41, 56, 0.96) 100%), url('https://images.unsplash.com/photo-1545569341-9eb8b30979d9?q=80&w=2070&auto=format&fit=crop');">
+
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Left Side: Hollow Outlined Typography + Watch Video + Overlapping Square Thumbnails -->
+                <div class="lg:col-span-6 space-y-8" data-aos="fade-right" data-aos-duration="1000">
+                    <div>
+                        <h2 class="text-3xl sm:text-5xl md:text-[3.25rem] font-extrabold uppercase leading-[1.08] tracking-wide text-outline select-none">
+                            TRAVEL AND<br>
+                            INSPIRE YOUR<br>
+                            LIFE
+                        </h2>
+
+                        <!-- Circular Play Button + "смотреть видео" -->
+                        <button id="open-video-btn" class="mt-5 inline-flex items-center gap-3 group text-white focus:outline-none">
+                            <span class="w-9 h-9 rounded-full border border-white/80 flex items-center justify-center group-hover:bg-[#E11D24] group-hover:border-[#E11D24] transition-all duration-300">
+                                <i class="fa-solid fa-play text-[10px] ml-0.5"></i>
+                            </span>
+                            <span class="text-xs font-medium tracking-wider text-white/90 group-hover:text-white">
+                                смотреть видео
+                            </span>
+                        </button>
+                    </div>
+
+                    <!-- Two Overlapping Small Square Thumbnails Below -->
+                    <div class="relative pt-4 pb-8 sm:pb-12 max-w-xs">
+                        <!-- Top-Left Square Thumbnail (Red Panda) -->
+                        <div class="w-36 h-24 sm:w-44 sm:h-28 rounded-sm overflow-hidden border border-white/70 shadow-xl relative z-10">
+                            <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=500&auto=format&fit=crop"
+                                 alt="Красная панда в заповеднике Японии"
+                                 class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <!-- Bottom-Right Overlapping Square Thumbnail (Travelers) -->
+                        <div class="w-36 h-24 sm:w-44 sm:h-28 rounded-sm overflow-hidden border border-white/70 shadow-2xl relative z-20 -mt-6 ml-28 sm:ml-36">
+                            <img src="https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?q=80&w=500&auto=format&fit=crop"
+                                 alt="Путешественники в Японии"
+                                 class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Large Framed Portrait Photo of Spotted Nara Deer with Crisp White Border -->
+                <div class="lg:col-span-6 flex justify-center lg:justify-end" data-aos="fade-left" data-aos-duration="1000">
+                    <div class="relative w-72 sm:w-80 md:w-96 h-80 sm:h-96 md:h-[26rem] p-3 sm:p-4 border-2 border-white/85 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?q=80&w=900&auto=format&fit=crop"
+                             alt="Пятнистый олень в парке Нара"
+                             class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER BAR ================= -->
+    <footer id="footer" class="w-full bg-[#242938] border-t border-white/10 py-8 px-5 sm:px-10 lg:px-16">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <!-- Left Text: Связаться со мной -->
+            <div>
+                <button id="contact-modal-btn" class="text-left text-base sm:text-lg font-bold text-white/90 hover:text-white leading-snug transition-colors focus:outline-none">
+                    Связаться со<br>мной
+                </button>
+            </div>
+
+            <!-- Right Side: Telegram Icon above Legal Links -->
+            <div class="flex flex-col items-start sm:items-end gap-2">
+                <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram"
+                   class="w-7 h-7 rounded-full bg-[#2AABEE] text-white flex items-center justify-center hover:scale-110 transition-transform shadow">
+                    <i class="fa-brands fa-telegram text-sm"></i>
+                </a>
+                <div class="flex flex-col sm:items-end text-[10px] text-white/55 space-y-0.5">
+                    <a href="#footer" class="hover:text-white transition-colors">публичная оферта</a>
+                    <a href="#footer" class="hover:text-white transition-colors">политика конфиденциальности</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= INTERACTIVE VIDEO PREVIEW MODAL ================= -->
+    <div id="video-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="relative w-full max-w-3xl bg-[#1b1f2b] rounded-2xl overflow-hidden border border-white/20 shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
+                <span class="text-xs font-bold tracking-widest uppercase text-white">VISIT TOKIO — Атмосфера путешествия</span>
+                <button id="close-video-btn" aria-label="Закрыть видео" class="text-white/70 hover:text-white text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="aspect-video w-full bg-black flex items-center justify-center relative">
+                <iframe class="w-full h-full"
+                        src="https://www.youtube.com/embed/IuTDuvYr7f0?rel=0"
+                        title="Japan Travel Video"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TICKET / CONTACT MODAL ================= -->
+    <div id="ticket-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-[#D9D9DE] text-[#191b22] rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+            <button id="close-ticket-btn" aria-label="Закрыть окно" class="absolute top-4 right-4 text-gray-600 hover:text-black text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex items-center gap-2.5 mb-3">
+                <span class="w-4 h-4 rounded-full bg-[#E11D24]"></span>
+                <h3 class="text-lg font-extrabold uppercase tracking-wider">Заявка на тур / Билет</h3>
+            </div>
+            <p class="text-xs text-gray-600 mb-5">Оставьте ваши контакты, и наш менеджер свяжется с вами в Telegram или по телефону.</p>
+            <form id="ticket-form" class="space-y-3.5">
+                <input type="text" required placeholder="Ваше имя" class="w-full px-4 py-3 rounded-lg bg-white text-xs font-medium text-gray-900 border border-gray-300 focus:border-[#E11D24] focus:outline-none">
+                <input type="tel" required placeholder="Телефон или @telegram" class="w-full px-4 py-3 rounded-lg bg-white text-xs font-medium text-gray-900 border border-gray-300 focus:border-[#E11D24] focus:outline-none">
+                <button type="submit" class="w-full py-3.5 rounded-lg bg-[#E11D24] hover:bg-red-700 text-white text-xs font-bold uppercase tracking-widest transition-colors">
+                    Отправить заявку
+                </button>
+            </form>
+            <div id="ticket-success" class="hidden mt-4 p-3 rounded-lg bg-emerald-600 text-white text-xs font-semibold text-center">
+                Спасибо! Ваша заявка успешно отправлена.
+            </div>
+        </div>
+    </div>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            once: true,
+            offset: 80,
+            duration: 850,
+            easing: 'ease-out-cubic'
+        });
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Search Bar Toggle
+        const searchToggle = document.getElementById('search-toggle');
+        const searchBar = document.getElementById('search-bar');
+        const searchClose = document.getElementById('search-close');
+        searchToggle.addEventListener('click', () => searchBar.classList.toggle('hidden'));
+        searchClose.addEventListener('click', () => searchBar.classList.add('hidden'));
+
+        // Video Modal Controls
+        const videoModal = document.getElementById('video-modal');
+        const openVideoBtn = document.getElementById('open-video-btn');
+        const closeVideoBtn = document.getElementById('close-video-btn');
+
+        openVideoBtn.addEventListener('click', () => videoModal.classList.remove('hidden'));
+        closeVideoBtn.addEventListener('click', () => videoModal.classList.add('hidden'));
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) videoModal.classList.add('hidden');
+        });
+
+        // Ticket & Contact Modal Controls
+        const ticketModal = document.getElementById('ticket-modal');
+        const buyTicketBtn = document.getElementById('buy-ticket-btn');
+        const contactModalBtn = document.getElementById('contact-modal-btn');
+        const closeTicketBtn = document.getElementById('close-ticket-btn');
+        const ticketForm = document.getElementById('ticket-form');
+        const ticketSuccess = document.getElementById('ticket-success');
+
+        [buyTicketBtn, contactModalBtn].forEach(btn => {
+            btn.addEventListener('click', () => {
+                ticketSuccess.classList.add('hidden');
+                ticketModal.classList.remove('hidden');
+            });
+        });
+
+        closeTicketBtn.addEventListener('click', () => ticketModal.classList.add('hidden'));
+        ticketModal.addEventListener('click', (e) => {
+            if (e.target === ticketModal) ticketModal.classList.add('hidden');
+        });
+
+        ticketForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            ticketForm.reset();
+            ticketSuccess.classList.remove('hidden');
+            setTimeout(() => {
+                ticketModal.classList.add('hidden');
+            }, 2200);
+        });
+
+        // Interactive Tour Showcase Highlight Rotation
+        const tourCards = [
+            document.getElementById('tour-card-1'),
+            document.getElementById('tour-card-2'),
+            document.getElementById('tour-card-3')
+        ];
+        let activeTourIndex = 1;
+
+        function updateTourHighlight() {
+            tourCards.forEach((card, idx) => {
+                if (idx === activeTourIndex) {
+                    card.classList.add('lg:scale-105', 'ring-2', 'ring-white/40', 'z-10');
+                    card.classList.remove('opacity-80');
+                } else {
+                    card.classList.remove('lg:scale-105', 'ring-2', 'ring-white/40', 'z-10');
+                    card.classList.add('opacity-85');
+                }
+            });
+        }
+
+        function rotateTour(dir) {
+            activeTourIndex = (activeTourIndex + dir + tourCards.length) % tourCards.length;
+            updateTourHighlight();
+        }
+
+        document.getElementById('prev-tour').addEventListener('click', () => rotateTour(-1));
+        document.getElementById('next-tour').addEventListener('click', () => rotateTour(1));
+        document.getElementById('prev-tour-mobile').addEventListener('click', () => rotateTour(-1));
+        document.getElementById('next-tour-mobile').addEventListener('click', () => rotateTour(1));
+    </script>
+</body>
+</html>
